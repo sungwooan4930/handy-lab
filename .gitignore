@@ -1,0 +1,8 @@
+/handy/
+/test-stage/
+/portal/
+/verification/
+*.tar.gz
+node_modules/
+.env*
+*.local.*
