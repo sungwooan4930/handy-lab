@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>평수 · 타일 계산기 | 손쉬운 도구실</title><meta name="description" content="가로와 세로를 cm로 입력해 면적(㎡), 평수, 정사각형 타일 수량과 재단 치수를 확인하세요."><link rel="stylesheet" href="../style.css">
+<header><nav><a href="../"><i></i>손쉬운 도구실</a><a href="../floor/">평수 계산</a><a href="../photo/">사진 압축</a></nav></header>
+<main><h1>평수 · 타일 계산기</h1><p>가로와 세로를 cm로 입력해 면적(㎡), 평수, 정사각형 타일 수량과 재단 치수를 확인하세요.</p><section><article><label>방 가로 (cm)<input type="number" id="n0" step="0.1" required min="1" max="5000" value="365"></label><label>방 세로 (cm)<input type="number" id="n1" step="0.1" required min="1" max="5000" value="280"></label><label>타일 한 변 (cm)<input type="number" id="n2" step="0.1" required min="5" max="5000" value="60"></label><label>예비 수량 (%)<input type="number" id="n3" step="1" required min="0" max="100" value="10"></label></article><article class="result" aria-live="polite"><strong id="area"></strong><canvas id="plan" width="800" height="480" style="width:100%"></canvas><b id="count"></b><div id="edge"></div></article></section><h2>사용 가이드</h2><details open><summary>왜 면적으로 나눈 값보다 더 필요한가요?</summary><p>365 × 280cm 방은 10.22㎡입니다. 60cm 타일 한 장은 0.36㎡라 면적만 나누면 올림해서 29장입니다. 한 모서리에서 시작하고 남은 조각을 재사용하지 않으면 7열 × 5행으로 35장, 예비 10%까지 올림하면 39장입니다. 색이 진한 칸은 잘라 쓰는 부분입니다.</p></details><details ><summary>끝에 5cm만 남으면 어떻게 하나요?</summary><p>첫 장과 마지막 조각의 폭을 합쳐 반으로 나누면 양쪽 폭을 맞출 수 있습니다. 60cm와 5cm라면 양 끝을 각각 32.5cm로 잡습니다. 그림은 한쪽부터 붙이는 기준이며 줄눈, 벽 틈, 기둥은 제외합니다. 주문 전 실제 시공 치수와 박스당 장수를 확인하세요.</p></details><details ><summary>아파트 평수와 방 평수는 어떻게 다른가요?</summary><p>가로와 세로의 곱을 10,000으로 나누면 제곱미터이고 여기에 0.3025를 곱하면 평입니다. 전용면적 84㎡는 약 25.41평입니다. 공급면적에는 주거공용면적이 포함되므로 방 안쪽 실측치로 계산한 결과와 직접 비교하기 어렵습니다.</p></details></main><footer><a href="../">손쉬운 도구실 · 소개 및 개인정보 처리 안내</a></footer><script type="module">
+const $=id=>document.getElementById(id)
+function draw(){
+const fields=[...document.querySelectorAll('input')]
+const c=$('plan')
+c.hidden=fields.some(e=>!e.validity.valid)
+$('count').textContent=$('edge').textContent=''
+if(c.hidden){$('area').textContent='방 1~5000cm, 타일 5~5000cm, 예비 0~100% 범위를 확인하세요.';return}
+const [x,y,t,p]=fields.map(e=>Math.round(e.valueAsNumber*10))
+const a=x*y/1e6,m=Math.ceil(x/t),n=Math.ceil(y/t)
+$('area').textContent=a.toFixed(2)+' ㎡ · '+(a*.3025).toFixed(2)+'평'
+$('count').textContent=m+'열 × '+n+'행 = '+m*n+'장 · 예비 포함 '+Math.ceil(m*n*(1000+p)/1000)+'장'
+$('edge').textContent='마지막 칸 '+((x%t||t)/10)+' × '+((y%t||t)/10)+' cm'
+const g=c.getContext('2d'),s=Math.min(790/x,470/y)
+g.resetTransform();g.clearRect(0,0,800,480);g.translate((800-x*s)/2,(480-y*s)/2)
+g.fillStyle='#68caba';g.fillRect(0,0,x*s,y*s);g.fillStyle='#207970'
+g.fillRect((x-x%t)*s,0,x%t*s,y*s);g.fillRect(0,(y-y%t)*s,x*s,y%t*s)
+g.strokeStyle='#fff';g.lineWidth=Math.min(3,t*s/5);g.beginPath()
+for(let i=t;i<x;i+=t){g.moveTo(i*s,0);g.lineTo(i*s,y*s)}
+for(let i=t;i<y;i+=t){g.moveTo(0,i*s);g.lineTo(x*s,i*s)}
+g.stroke()}
+document.addEventListener('input',draw);draw()</script></html>

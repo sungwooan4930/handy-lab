@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>사진 용량 줄이기 | 손쉬운 도구실</title><meta name="description" content="사진을 100KB, 200KB 등 원하는 크기 이하의 JPG로 변환합니다. 사진은 서버로 보내지 않습니다."><link rel="stylesheet" href="../style.css">
+<header><nav><a href="../"><i></i>손쉬운 도구실</a><a href="../floor/">평수 계산</a><a href="../photo/">사진 압축</a></nav></header>
+<main><h1>사진 용량 줄이기</h1><p>사진을 100KB, 200KB 등 원하는 크기 이하의 JPG로 변환합니다. 사진은 서버로 보내지 않습니다.</p><section><article><form><label>원본 사진<input id="file" type="file" required accept="image/jpeg,image/png,image/webp"></label><label>최대 용량 (KB)<input id="kb" type="number" min="5" max="20000" value="100" required></label><label>긴 변 최대 길이 (px)<input type="number" id="px" min="100" max="4096" required value="1920"></label><button>압축하기</button></form></article><article class="result" aria-live="polite"><b id="msg">JPG · PNG · WebP 사진을 선택하세요</b><img hidden id="preview" alt="압축된 사진"><a hidden class="btn" download="compressed.jpg" id="save">JPG 저장</a></article></section><h2>사용 가이드</h2><details open><summary>100KB 제한에 맞추려면?</summary><p>최대 용량에 100을 입력합니다. 이 도구는 1KB를 1,000바이트로 계산해 100,000바이트 이하 파일만 제공합니다. 긴 변을 먼저 제한하고 JPEG 품질을 조절합니다. 그래도 초과하면 가로와 세로를 각각 약 15%씩 줄여 다시 시도합니다.</p></details><details ><summary>사진 속 글자가 흐릿하면?</summary><p>원본에서 빈 여백을 잘라낸 후 다시 압축해 보세요. 같은 용량을 글자에 더 많이 쓸 수 있습니다. 제출처에 픽셀 규격도 있다면 결과에 표시된 가로와 세로를 확인하세요. 원본보다 확대하지 않으며 투명한 부분은 흰색으로 바뀝니다.</p></details></main><footer><a href="../">손쉬운 도구실 · 소개 및 개인정보 처리 안내</a></footer><script type="module">
+const $=id=>document.getElementById(id)
+const f=document.querySelector('form'),save=$('save'),img=$('preview'),msg=$('msg')
+let seq=0
+function clear(){seq++;save.hidden=img.hidden=true;URL.revokeObjectURL(img.src);msg.textContent='설정을 확인하고 압축하세요.'}
+f.oninput=clear
+f.onsubmit=async e=>{
+e.preventDefault();clear();const id=seq,file=$('file').files[0],limit=$('kb').value*1000
+msg.textContent='사진 처리 중…'
+try{
+const b=await createImageBitmap(file),c=document.createElement('canvas'),g=c.getContext('2d')
+let s=Math.min(1,$('px').value/Math.max(b.width,b.height))
+for(let k=0;k<34&&seq===id;k++,s*=.85){
+c.width=Math.max(1,Math.round(b.width*s));c.height=Math.max(1,Math.round(b.height*s))
+g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height)
+let lo=.38,hi=.96,best
+for(let j=0;j<8;j++){
+const q=j?(lo+hi)/2:lo,blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q))
+if(seq!==id)return
+if(blob.size<=limit){best=blob;lo=q}else if(!j)break;else hi=q
+}
+if(best){msg.textContent='원본 '+(file.size/1000).toFixed(1)+' KB · 결과 '+best.size/1000+' KB · '+c.width+' × '+c.height+' px'
+img.src=save.href=URL.createObjectURL(best);save.hidden=img.hidden=false;b.close();return}
+}
+if(seq===id)msg.textContent='최대 용량을 높여 주세요.'
+}catch{if(seq===id)msg.textContent='사진을 읽지 못했습니다. 다른 JPG나 PNG를 선택하세요.'}}</script></html>
