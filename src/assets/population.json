@@ -1,0 +1,247 @@
+{
+  "year": 2024,
+  "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2024&format=json&per_page=400",
+  "revision": "2026-12-16",
+  "countries": [
+    {
+      "code": "KOR",
+      "name": "대한민국",
+      "population": 51751065
+    },
+    {
+      "code": "JPN",
+      "name": "일본",
+      "population": 123975371
+    },
+    {
+      "code": "CHN",
+      "name": "중국",
+      "population": 1408975000
+    },
+    {
+      "code": "USA",
+      "name": "미국",
+      "population": 340003797
+    },
+    {
+      "code": "GBR",
+      "name": "영국",
+      "population": 69281000
+    },
+    {
+      "code": "DEU",
+      "name": "독일",
+      "population": 83516593
+    },
+    {
+      "code": "FRA",
+      "name": "프랑스",
+      "population": 68775952
+    },
+    {
+      "code": "ESP",
+      "name": "스페인",
+      "population": 48873996
+    },
+    {
+      "code": "ITA",
+      "name": "이탈리아",
+      "population": 58957347
+    },
+    {
+      "code": "IND",
+      "name": "인도",
+      "population": 1450935791
+    },
+    {
+      "code": "IDN",
+      "name": "인도네시아",
+      "population": 283487931
+    },
+    {
+      "code": "VNM",
+      "name": "베트남",
+      "population": 100987686
+    },
+    {
+      "code": "TUR",
+      "name": "튀르키예",
+      "population": 85518661
+    },
+    {
+      "code": "CAN",
+      "name": "캐나다",
+      "population": 41262329
+    },
+    {
+      "code": "MEX",
+      "name": "멕시코",
+      "population": 130861007
+    },
+    {
+      "code": "BRA",
+      "name": "브라질",
+      "population": 211998573
+    },
+    {
+      "code": "ARG",
+      "name": "아르헨티나",
+      "population": 45696159
+    },
+    {
+      "code": "CHL",
+      "name": "칠레",
+      "population": 19764771
+    },
+    {
+      "code": "THA",
+      "name": "태국",
+      "population": 71668011
+    },
+    {
+      "code": "PHL",
+      "name": "필리핀",
+      "population": 115843670
+    },
+    {
+      "code": "AUS",
+      "name": "호주",
+      "population": 27194286
+    },
+    {
+      "code": "NZL",
+      "name": "뉴질랜드",
+      "population": 5290000
+    },
+    {
+      "code": "NLD",
+      "name": "네덜란드",
+      "population": 17993485
+    },
+    {
+      "code": "GRC",
+      "name": "그리스",
+      "population": 10374050
+    },
+    {
+      "code": "PRT",
+      "name": "포르투갈",
+      "population": 11295785
+    },
+    {
+      "code": "POL",
+      "name": "폴란드",
+      "population": 36559233
+    },
+    {
+      "code": "IRL",
+      "name": "아일랜드",
+      "population": 5395980
+    },
+    {
+      "code": "NOR",
+      "name": "노르웨이",
+      "population": 5572272
+    },
+    {
+      "code": "DNK",
+      "name": "덴마크",
+      "population": 5976992
+    },
+    {
+      "code": "FIN",
+      "name": "핀란드",
+      "population": 5619911
+    },
+    {
+      "code": "SWE",
+      "name": "스웨덴",
+      "population": 10569709
+    },
+    {
+      "code": "CHE",
+      "name": "스위스",
+      "population": 9006644
+    },
+    {
+      "code": "AUT",
+      "name": "오스트리아",
+      "population": 9177982
+    },
+    {
+      "code": "EGY",
+      "name": "이집트",
+      "population": 116538258
+    },
+    {
+      "code": "KEN",
+      "name": "케냐",
+      "population": 56432944
+    },
+    {
+      "code": "ZAF",
+      "name": "남아프리카공화국",
+      "population": 64007187
+    },
+    {
+      "code": "NGA",
+      "name": "나이지리아",
+      "population": 232679478
+    },
+    {
+      "code": "PAK",
+      "name": "파키스탄",
+      "population": 251269164
+    },
+    {
+      "code": "BGD",
+      "name": "방글라데시",
+      "population": 173562364
+    },
+    {
+      "code": "SGP",
+      "name": "싱가포르",
+      "population": 6036860
+    },
+    {
+      "code": "MYS",
+      "name": "말레이시아",
+      "population": 35557673
+    },
+    {
+      "code": "MNG",
+      "name": "몽골",
+      "population": 3534503
+    },
+    {
+      "code": "PER",
+      "name": "페루",
+      "population": 34217848
+    },
+    {
+      "code": "COL",
+      "name": "콜롬비아",
+      "population": 52886363
+    },
+    {
+      "code": "BEL",
+      "name": "벨기에",
+      "population": 11850296
+    },
+    {
+      "code": "HUN",
+      "name": "헝가리",
+      "population": 9562065
+    },
+    {
+      "code": "CZE",
+      "name": "체코",
+      "population": 10905028
+    },
+    {
+      "code": "ISL",
+      "name": "아이슬란드",
+      "population": 386506
+    }
+  ]
+}

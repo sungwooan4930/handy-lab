@@ -1,6 +1,10 @@
 /handy/
 /test-stage/
 /portal/
+/travel-notes/
+/quick-play/
+/preview/
+/checks-local/
 /verification/
 *.tar.gz
 node_modules/

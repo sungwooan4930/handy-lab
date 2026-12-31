@@ -1,0 +1,37 @@
+# 한칸 · 손쉬운 도구실
+
+[전체 도구](https://sungwooan4930.github.io/) · [생활 도구](https://sungwooan4930.github.io/handy-lab/) · [여행 수첩](https://sungwooan4930.github.io/travel-notes/) · [한판 놀이터](https://sungwooan4930.github.io/quick-play/)
+
+한국어로 제공하는 생활 계산기, 여행 준비 도구, 짧은 게임과 읽을거리의 원본 저장소입니다. GitHub Pages가 각 저장소의 `main` 브랜치 `docs/`를 배포합니다. 파일, 본문, 금액과 게임 선택지는 브라우저 안에서 처리합니다.
+
+## 로컬 확인
+
+Node.js 22.13 이상에서 별도 패키지 설치 없이 아래 순서로 확인합니다.
+
+```sh
+npm run build
+npm test
+npm run check
+npm run preview
+```
+
+브라우저에서 [로컬 미리보기](http://127.0.0.1:8721/)를 엽니다. `src/catalog.mjs`가 사이트와 도구 정보, `src/forms.mjs`가 조작부, `src/assets`가 브라우저 코드, `src/content.mjs`와 `src/guides.mjs`가 안내와 사례를 관리합니다. 출력 폴더를 직접 고치면 다음 빌드에서 덮어쓸 수 있습니다.
+
+## 배포 구조
+
+| 원격 저장소 | 작업 폴더 | 맡은 주소 |
+|---|---|---|
+| sungwooan4930.github.io | portal | / |
+| handy-lab | 현재 디렉터리 | /handy-lab/ |
+| travel-notes | travel-notes | /travel-notes/ |
+| quick-play | quick-play | /quick-play/ |
+
+배포 전에 각 작업 폴더에 해당 저장소를 별도로 체크아웃하고 기존 변경 사항을 확인합니다. `node scripts/build.mjs --release`는 네 프로젝트의 정적 파일을 나눠 생성합니다. `node scripts/validate.mjs --release`가 사이트맵에 들어간 모든 주소와 사이트 사이의 링크를 검사합니다. 소유권 확인 값은 기존 홈페이지의 공개 ads.txt에서 유지합니다. 인증 토큰이나 계정 정보는 소스에 넣지 않습니다.
+
+## 자료 및 라이선스
+
+- [Frankfurter와 ECB](https://frankfurter.dev/providers/ecb/)에서 동일 기준일의 유로 대비 통화 값을 가져와 참고용으로 원화 환산합니다.
+- [세계은행 SP.POP.TOTL](https://data.worldbank.org/indicator/SP.POP.TOTL)의 2024년 자료에서 48개국을 뽑아 한국어로 표시합니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 고정된 연도의 수정치를 갱신하려면 `node scripts/population.mjs`를 실행하고 데이터 차이를 검토합니다.
+- [Pretendard Variable](https://github.com/orioncactus/pretendard) 1.3.9. [SIL Open Font License](src/assets/fonts/LICENSE.txt).
+
+[문의·오류 제보](https://github.com/sungwooan4930/handy-lab/issues)는 공개됩니다. 개인 정보 없이 재현 가능한 예시를 남겨 주세요.
