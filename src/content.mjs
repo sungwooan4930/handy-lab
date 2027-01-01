@@ -1,4 +1,16 @@
 export const help={
+  stroll:[
+    ['출발 칸의 숫자도 더하나요?','출발 칸과 깃발 칸 모두 합계와 칸 수에 포함해요. 보라색 칸에서 상하좌우로 한 칸씩 움직여요. 지나온 길은 화살표로 표시돼요. 이미 지난 칸이나 대각선으로는 갈 수 없고, 깃발은 마지막에만 밟을 수 있어요.'],
+    ['합계와 거리를 맞추는 요령','목표 합계가 25이고 현재 합계가 11이라면 14를 더 모아야 해요. 깃발에 6이 적혀 있고 그 전에 두 칸을 더 밟아야 한다면, 이 두 칸의 합은 8이어야 합니다. 깃발에서 거꾸로 이웃한 숫자를 살펴보세요.'],
+    ['잘못 간 길에서 돌아오려면','한 칸 뒤로 버튼이나 직전 칸을 누르세요. 키보드는 게임판에 초점을 두고 방향키로 이동하고 백스페이스로 되돌릴 수 있어요. 힌트는 현재 길에서 몇 칸을 돌아가야 하는지, 또는 다음에 밟을 칸을 알려 줍니다.'],
+    ['오늘의 문제와 연습','한국 날짜를 기준으로 5칸, 7칸, 9칸 문제가 매일 새로 열려요. 각 문제는 정해진 합계와 길이를 만족하는 경로가 하나입니다. 연습 문제를 풀어도 오늘의 완료 표시는 바뀌지 않아요.']
+  ],
+  pair:[
+    ['두 사람이 한 기기로 해요','같이 노는 주말과 둘이 떠난 여행 중 한 가지를 골라요. 첫 번째 사람이 10개를 고른 뒤 답이 가려진 화면에서 기기를 건네면, 두 번째 사람이 같은 질문에 답합니다. 한 사람씩 끝까지 고른 뒤 함께 결과를 열어 보세요.'],
+    ['80%는 어떤 뜻인가요?','두 사람이 같은 쪽을 고른 문항이 10개 중 8개라는 뜻이에요. 문항마다 10점씩이고 추가 가중치는 없습니다. 친밀도나 관계의 미래를 판단하지 않는 놀이예요. 서로 다른 답을 고른 문항의 이야깃거리도 펼쳐 보세요.'],
+    ['앞사람의 답을 볼 수 있나요?','두 번째 사람이 답하는 동안에는 첫 번째 선택을 표시하지 않아요. 마지막 결과 화면에서는 두 사람이 고른 답이 모두 공개됩니다. 이름은 받지 않으며 답은 브라우저 저장소나 서버에 기록하지 않습니다.'],
+    ['어떤 내용이 복사되나요?','결과를 복사하면 주제와 일치율, 결과 별명과 테스트 링크만 담깁니다. 선택한 답이나 대화 내용은 포함되지 않아요. 다른 주제를 고르거나 페이지를 새로 열면 처음부터 진행합니다.']
+  ],
   leave:[
     ['2027년에 연차 이틀로 길게 쉬려면','토요일과 일요일, 공휴일에 쉬는 경우 추석 연휴 전후인 9월 13일 월요일과 17일 금요일에 연차를 쓰면 9월 11일부터 19일까지 9일입니다. 하루만 쓴다면 13일 또는 17일을 골라 6일을 이어 쉴 수 있습니다. 일부 겹치는 일정을 켜면 두 가지 안을 함께 비교할 수 있어요.'],
     ['어떤 순서로 일정을 추천하나요?','2027년 안에서 시작하는 3일 이상의 휴식 구간을 봅니다. 선택한 한도 안에서 연차로 채울 근무일 수를 세고 연결되는 휴일을 앞뒤로 붙입니다. 긴 일정이 먼저 나오고, 길이가 같으면 연차가 적게 드는 순서, 다시 같으면 날짜가 이른 순서로 정렬합니다. 시작 월은 첫 휴식일 기준입니다.'],
@@ -122,8 +134,9 @@ export const related={
   photo:['text','contrast','packing'], text:['photo','speech','typing'], floor:['split','days','contrast'],
   split:['exchange','packing','days'],days:['clock','planner','split'],contrast:['photo','color','text'],
   exchange:['split','clock','packing'],clock:['days','exchange','quiz'],quiz:['packing','cafe','clock'],packing:['quiz','clock','exchange'],
-  lights:['memory','color','population'],color:['reflex','memory','lights'],memory:['lights','reflex','color'],
-  reflex:['color','memory','lights'],population:['lights','clock','quiz'],cafe:['quiz','color','memory']
+  stroll:['lights','memory','typing'],pair:['cafe','quiz','stroll'],
+  lights:['stroll','memory','population'],color:['reflex','memory','lights'],memory:['lights','reflex','color'],
+  reflex:['color','memory','lights'],population:['lights','clock','quiz'],cafe:['pair','quiz','color']
 }
 export const credits={
   leave:['한국천문연구원 · 2027년 달력 자료','https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027'],

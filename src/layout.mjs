@@ -59,6 +59,7 @@ function layout(settings){
 <link rel="preload" href="/assets/fonts/HankanUI.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}assets/style.css">
+${['stroll','pair'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/play.css">`:''}
 ${['sun','leave'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/trip.css">`:''}
 ${site==='study'?`<link rel="stylesheet" href="${prefix}assets/study.css">`:''}
 <script type="application/ld+json">${json(schema)}</script>
@@ -113,7 +114,7 @@ export function hub(site){
 export function toolPage(t){
   const {site,path,id}=t
   const {link,card,reading,crumbs}=base(path,site)
-  const script=['photo','leave','sun'].includes(id)||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
+  const script=['photo','leave','sun','pair','stroll'].includes(id)||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
   const credit=credits[id]
   const guide=guides.find(g=>g.tools.includes(id))
   const trail=[[sites[site].name,sites[site].path],[t.title]]

@@ -43,6 +43,10 @@ python scripts/subset.py
 node scripts/share.mjs
 ```
 
+## 게임 데이터 확인
+
+`tests/stroll.test.mjs`는 2027년 365일의 세 난이도에서 각각 정답이 하나인지 경로를 열거해 확인합니다. `tests/pair.test.mjs`는 두 주제의 각 문항이 완전한지, 두 사람의 순서를 바꿔도 점수와 일치한 문항이 같은지 검사합니다. 선택 기록은 전송하지 않습니다.
+
 ## 자료 및 라이선스
 
 - [Sunrise-Sunset.org](https://sunrise-sunset.org/api) v2 API에서 도시 대표 좌표와 시간대에 따른 일출·일몰 및 사진 촬영 시간대를 조회합니다. 7일을 한 번에 요청하고 같은 탭에서 이전 결과를 재사용합니다.

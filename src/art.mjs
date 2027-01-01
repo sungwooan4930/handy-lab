@@ -9,6 +9,8 @@ const paper=r(15,9,34,46,'#cdb9fc',5)+r(12,6,34,46,white,5)
 const bubble=(w=64)=>`<ellipse cx="32" cy="55" rx="${w*.35}" ry="3.5" fill="#22244a" opacity=".12" stroke="none"/>`
 const sky=(up)=>c(32,31,17,yellow)+p('M32 4V9M9 13L14 18M50 18L55 13M4 31H9M55 31H60')+p('M6 35H58V46H6Z','#92dcdb')+p('M13 53H27M36 53H50')+p(up?'M32 29V17M26 23L32 17L38 23':'M32 17V29M26 23L32 29L38 23')
 const icons = {
+ stroll:r(6,7,50,48,'#fffefb',11)+p('M17 43L17 22Q17 18 21 18H28Q32 18 32 22V33Q32 37 36 37H46')+c(17,44,7,yellow)+c(32,25,5,lilac)+p('M46 41V13L57 18L46 24',red),
+ pair:g('rotate(-12 22 31)',r(6,11,30,38,lilac,10)+face(21,27))+g('rotate(10 44 35)',r(28,18,29,36,yellow,10)+face(43,34))+p('M37 11V5M46 13L51 7M26 8L29 12'),
  sun:sky(true),sunset:sky(false),
  leave:g('rotate(-7 32 32)',r(7,13,49,43,mint,6)+r(7,10,49,42,white,6)+r(7,10,49,12,blue,5)+p('M18 5V14M45 5V14M15 30H23M15 39H23')+c(44,40,13,yellow)+p('M37 40L42 45L51 35')),
  typing:g('rotate(-7 32 32)',r(3,18,58,34,blue,6)+r(3,14,58,34,white,6)+Array.from({length:10},(_,i)=>r(9+(i%5)*10,20+Math.floor(i/5)*8,6,4,i===2?yellow:lilac,1.5)).join('')+r(17,37,30,5,mint,2)),

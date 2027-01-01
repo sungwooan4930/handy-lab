@@ -24,6 +24,44 @@ const game=(title,initial,content,buttons,description)=>`<div class="panel game"
 const board=`<div class="tiles" id="board"></div>`
 const start=btn('start','시작하기')
 export const forms={
+  stroll:`<div class="panel stroll">
+    <div class="spread walk-head"><h2 id="walk-title">오늘의 산책</h2><div class="row" id="walk-modes">${btn('daily','오늘','chip')}${btn('practice','연습','chip')}</div></div>
+    <div class="row" id="walk-levels" role="group" aria-label="문제 길이">${[5,7,9].map((n,i)=>`<button type="button" class="chip" data-value="${i}">${n}칸</button>`).join('')}</div>
+    <div class="walk-counts"><div>합계 <b id="walk-total"></b></div><div>지나온 칸 <b id="walk-steps"></b></div></div>
+    <div class="walk-tiles" id="walk-board" role="group" aria-label="숫자 산책 게임판"></div>
+    <p id="walk-feedback" role="status" aria-atomic="true"></p>
+    <div class="row center" id="walk-tools">${btn('undo','한 칸 뒤로','secondary')}${btn('hint','힌트','primary')}${btn('reset','다시 풀기','secondary')}</div>
+    <div class="row center" id="walk-end" hidden>${copy('기록 복사')}${btn('advance','다음 문제')}</div>
+    <div class="spread"><small id="walk-info"></small>${btn('another','새 연습 문제','subtle')}</div>
+  </div>`,
+  pair:`<div class="panel pair-game">
+    <div id="pick-theme">
+      <div class="pair-symbol">${art('pair')}</div>
+      <h2 tabindex="-1" id="theme-title">어떤 하루를 보낼까요?</h2>
+      <p>주제를 고르면 두 사람이 번갈아 가며 같은 질문에 답해요.</p>
+      <div class="pair-themes"><button id="weekend" class="choice">${art('cafe')}같이 노는 주말</button><button id="trip" class="choice">${art('travel')}둘이 떠난 여행</button></div>
+      <p class="quiet">한 기기 · 두 사람 · 각 10문항<br> 마지막에 서로의 답이 공개돼요.</p>
+    </div>
+    <div id="pair-round" hidden>
+      <div class="spread"><span class="badge" id="player"></span><b id="pair-number"></b></div>
+      <progress id="pair-meter" max="10" value="1" aria-label="지금 사람의 진행도"></progress>
+      <h2 id="pair-question" tabindex="-1"></h2>
+      <div class="stack">${btn('option-one','','choice')}${btn('option-two','','choice')}</div>
+      <div class="spread">${btn('pair-back','이전 문항','subtle')}${btn('pair-clear','그만하기','subtle')}</div>
+    </div>
+    <div id="pair-turn" hidden>${art('pair')}<h2 id="turn-title" tabindex="-1"></h2><p id="turn-info"></p>
+      ${btn('switch','두 번째 사람 시작하기')}<div>${btn('final-back','마지막 답 바꾸기','subtle')}</div>
+    </div>
+    <div id="pair-report" hidden>
+      <span id="pair-theme" class="badge"></span><h2 id="pair-name" tabindex="-1"></h2>
+      <div id="pair-score"></div><div id="pair-dots" aria-hidden="true"></div>
+      <p id="pair-match"></p><p id="pair-idea"></p>
+      <div class="row center">${copy('일치율과 링크 복사')}${btn('retry','다른 주제 고르기')}</div>
+      <h3>우리의 선택 돌아보기</h3><p class="quiet">문항을 열면 두 답과 함께 나눌 질문이 나와요.</p>
+      <div id="pair-rows"></div>
+    </div>
+    <dialog id="confirm-clear" aria-labelledby="clear-title"><h2 id="clear-title">답을 지우고 나갈까요?</h2><p>두 사람의 선택이 모두 사라져요.</p><div class="row center">${btn('keep','이어서 하기')}${btn('discard','지우고 나가기','secondary')}</div></dialog>
+  </div>`,
   leave:panel(`<h2>2027년 휴가 조건</h2>
     <div class="duo">${select('max-leave','쓸 수 있는 연차') }${select('period','휴가 시작 월')}</div>
     <div class="spread"><button id="prev" aria-label="이전 달" class="chip">←</button><b id="month-title" tabindex="-1"></b><button id="next" aria-label="다음 달" class="chip">→</button></div>
