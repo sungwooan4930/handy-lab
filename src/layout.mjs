@@ -59,6 +59,7 @@ function layout(settings){
 <link rel="preload" href="/assets/fonts/HankanUI.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}assets/style.css">
+${['sun','leave'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/trip.css">`:''}
 ${site==='study'?`<link rel="stylesheet" href="${prefix}assets/study.css">`:''}
 <script type="application/ld+json">${json(schema)}</script>
 ${crumbSchema?`<script type="application/ld+json">${json(crumbSchema)}</script>`:''}
@@ -112,7 +113,7 @@ export function hub(site){
 export function toolPage(t){
   const {site,path,id}=t
   const {link,card,reading,crumbs}=base(path,site)
-  const script=id==='photo'||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
+  const script=['photo','leave','sun'].includes(id)||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
   const credit=credits[id]
   const guide=guides.find(g=>g.tools.includes(id))
   const trail=[[sites[site].name,sites[site].path],[t.title]]
@@ -157,7 +158,7 @@ export function infoPages(){
    ['about/','한칸 소개','생활에 필요한 계산, 여행 계획과 짧은 놀이를 한곳에서 찾아 쓸 수 있는 한국어 도구 모음입니다.',
     `<h2>잠깐 필요한 도구를 바로 열 수 있도록</h2><p>한칸은 회원가입과 앱 설치 없이 쓰는 한국어 웹 도구 모음입니다. 제출용 사진을 줄이다가 글자 제한을 확인하는 사람, 여행 일정을 짜다 친구와 경비를 나누는 사람처럼 일상에서 이어지는 일을 중심으로 도구를 엮습니다.</p>
     <h2>분야별 도구 모음</h2><div class="stack">${categories.map(k=>`<a class="reading" href="../${sites[k].path}">${art(sites[k].icon)}<div><h3>${sites[k].name}</h3><p>${sites[k].summary}</p></div></a>`).join('')}</div>
-    <h2>계산과 자료의 기준</h2><p>결과를 직접 검산할 수 있도록 계산 기준과 예시를 함께 싣습니다. 환율은 유럽중앙은행 자료를 Frankfurter에서 받아 현지 가격으로 환산하며, 인구 퀴즈는 세계은행 총인구 자료의 기준연도를 고정해 비교합니다. 오류를 발견하면 재현 조건을 확인한 뒤 계산과 설명을 함께 수정합니다.</p>
+    <h2>계산과 자료의 기준</h2><p>결과를 직접 검산할 수 있도록 계산 기준과 예시를 함께 싣습니다. 여행지 일출과 일몰은 Sunrise-Sunset.org의 천문 계산을, 휴일은 한국천문연구원 달력 자료를 참고합니다. 환율은 유럽중앙은행 자료를 Frankfurter에서 받아 현지 가격으로 환산하며, 인구 퀴즈는 세계은행 총인구 자료의 기준연도를 고정해 비교합니다. 오류를 발견하면 재현 조건을 확인한 뒤 계산과 설명을 함께 수정합니다.</p>
     <h2>운영과 제작</h2><p>운영자는 <a href="https://github.com/sungwooan4930">sungwooan4930</a>입니다. 도구와 설명은 AI의 도움으로 제작하며, 공개 저장소에서 변경 사항을 확인할 수 있습니다. 결과는 입력값과 가정에 따라 달라지니 중요한 결정을 하기 전 원자료와 비교해 주세요.</p>
     <p>화면에는 <a href="https://github.com/orioncactus/pretendard">Pretendard Variable</a>에서 필요한 글자만 추려 만든 Hankan UI를 사용합니다. <a href="../assets/fonts/LICENSE.txt">글꼴 라이선스</a>와 <a href="../contact/">수정 요청 방법</a>을 확인할 수 있습니다.</p>`],
    ['privacy/','개인정보 처리방침','한칸에서 입력한 자료의 처리 위치, 브라우저에 보관되는 정보와 외부 서비스 연결을 안내합니다.',
@@ -165,7 +166,7 @@ export function infoPages(){
     <h2>브라우저 저장소</h2><p>책갈피로 고른 도구의 식별자, 일부 게임의 최고 기록과 오늘의 퍼즐 완료 날짜만 이 브라우저의 로컬 저장소에 남습니다. 새로고침한 뒤에도 보관함과 기록을 이어 쓰기 위한 용도입니다. 직접 지우거나 브라우저의 사이트 데이터를 삭제할 때까지 유지됩니다.</p>
     <button id="forget" class="secondary">책갈피와 게임 기록 지우기</button><p>다운로드한 파일과 복사한 결과는 기기와 클립보드에 남을 수 있습니다. 위 버튼은 파일이나 클립보드를 지우지 않습니다.</p>
     <h2>호스팅 및 외부 요청</h2><p>공개 사이트는 GitHub Pages를 이용합니다. GitHub는 서비스 제공 및 보안을 위해 접속 IP 등 요청 정보를 처리할 수 있습니다. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 개인정보 안내</a>를 참고하세요.</p>
-    <p>환율 계산기를 열거나 기준 환율을 다시 조회하면 브라우저가 <a href="https://frankfurter.dev/" rel="noreferrer">Frankfurter</a>에 요청합니다. IP 주소 등 접속 정보와 공통 통화 목록이 전달됩니다. 입력 금액과 추가 수수료는 포함하지 않습니다. 세계 인구 자료는 미리 내려받아 제공하므로 퀴즈 중에 세계은행으로 접속하지 않습니다.</p>
+    <p>환율 계산기를 열거나 기준 환율을 다시 조회하면 브라우저가 <a href="https://frankfurter.dev/" rel="noreferrer">Frankfurter</a>에 요청합니다. IP 주소 등 접속 정보와 공통 통화 목록이 전달됩니다. 입력 금액과 추가 수수료는 포함하지 않습니다. 일출·일몰을 조회하면 <a href="https://sunrise-sunset.org/" rel="noreferrer">Sunrise-Sunset.org</a>가 지역의 대표 좌표, 선택한 기간, 시간대와 IP 주소 등 요청 정보를 처리합니다. 기기의 실제 위치나 이름을 요청하지 않습니다. 세계 인구 자료는 미리 내려받아 제공하므로 퀴즈 중에 세계은행으로 접속하지 않습니다.</p>
     <h2>광고와 쿠키</h2><p>현재 공개 페이지에는 광고나 방문 통계 추적 스크립트를 설치하지 않았습니다. 애드센스 소유권 확인용 정보는 광고를 불러오지 않습니다. 광고 기능이 활성화되면 적용되는 쿠키·이용자 선택 절차를 먼저 이곳에 안내합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noreferrer">Google 파트너 사이트의 데이터 이용 안내</a>도 확인할 수 있습니다.</p>
     <h2>문의와 변경</h2><p>운영자 sungwooan4930에게 <a href="../contact/">오류 또는 개인정보 관련 문의</a>를 남길 수 있습니다. 공개 게시판이므로 이름, 연락처, 사진 원본, 인증 정보를 적지 마세요. 변경 사항은 이 페이지에 게시합니다.</p><p class="by">시행일 2027년 1월 1일</p>`],
    ['contact/','문의·오류 제보','사용 중 발견한 오류나 새로 필요한 도구를 운영자에게 알려 주세요.',

@@ -20,7 +20,26 @@ const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 const entries=new Set(urls)
 assert.ok(urls.length>0)
 assert.ok(urls.every(url=>url.startsWith(origin+'/')&&url.endsWith('/')))
-assert.ok(fs.readFileSync(fileFor('robots.txt'),'utf8').includes('Sitemap: '+origin+'/sitemap.xml'))
+assert.ok(fs.readFileSync(fileFor('robots.txt'),'utf8').includes('Sitemap: '+origin+'/sitemap-index.xml'))
+const index=fs.readFileSync(fileFor('sitemap-index.xml'),'utf8')
+const maps=Array.from(index.matchAll(/<sitemap><loc>([^<]+)<\/loc><\/sitemap>/g),m=>m[1])
+const sections=[...Object.values(sites).map(s=>s.path).filter(Boolean),'guides/']
+const mapped=[]
+assert.equal(maps.length,sections.length+1)
+for(const name of ['main',...sections.map(p=>p.slice(0,-1))]){
+  const file='sitemap-'+name+'.xml'
+  assert.ok(maps.includes(origin+'/'+file),file)
+  const doc=fs.readFileSync(fileFor(file),'utf8')
+  assert.ok(doc.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'))
+  const paths=Array.from(doc.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g),m=>m[1])
+  assert.ok(paths.length>0,file)
+  for(const url of paths){
+    const section=sections.find(section=>url.startsWith(origin+'/'+section))
+    assert.equal(name,section?.slice(0,-1)||'main',url)
+    mapped.push(url)
+  }
+}
+assert.deepEqual(mapped.sort(),[...urls].sort(),'Section sitemaps must cover every canonical page exactly once')
 const font=fs.readFileSync(fileFor('assets/fonts/HankanUI.woff2'))
 assert.equal(font.subarray(0,4).toString(),'wOF2')
 assert.ok(font.length<300000,'Check web font size')

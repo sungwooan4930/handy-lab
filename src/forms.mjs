@@ -24,6 +24,33 @@ const game=(title,initial,content,buttons,description)=>`<div class="panel game"
 const board=`<div class="tiles" id="board"></div>`
 const start=btn('start','시작하기')
 export const forms={
+  leave:panel(`<h2>2027년 휴가 조건</h2>
+    <div class="duo">${select('max-leave','쓸 수 있는 연차') }${select('period','휴가 시작 월')}</div>
+    <div class="spread"><button id="prev" aria-label="이전 달" class="chip">←</button><b id="month-title" tabindex="-1"></b><button id="next" aria-label="다음 달" class="chip">→</button></div>
+    <div id="month" aria-label="근무일과 휴일 설정" role="group"></div>
+    <div class="cal-key"><span style="--key:#ffb4bb">휴일</span><span style="--key:#86ccba">추천 기간</span><span style="--key:#067561">연차</span><span style="--key:#5054d8">직접 변경</span></div>
+    <div id="off-summary"></div>
+    <p class="quiet">날짜를 눌러 근무일과 휴일을 바꿔 보세요. 연차를 쓰고 싶은 날은 근무일로 두어야 연차 수에 들어갑니다.</p>
+    <div class="spread"><small id="custom"></small>${btn('defaults','휴일 초기화','subtle')}</div>`,
+    `<h2>추천 일정</h2><strong id="best" role="status"></strong><div class="stack"><b id="trip-dates"></b><p id="pay-days"></p></div>
+    <div class="row">${copy('일정 복사')}${btn('view-trip','달력에서 보기','subtle')}</div>
+    <div class="stack"><h3>다른 날짜와 비교</h3>
+    <label class="check"><input type="checkbox" id="variants">일부 겹치는 일정도 보기</label><div id="offers"></div></div>
+    <small>3일 이상 연속으로 쉬는 조합을 긴 순서로 정렬해 최대 5개, 중복을 허용하면 최대 8개까지 표시해요. 일정은 2027년 안에서만 계산합니다.</small>`),
+  sun:panel(`<div class="panel stack sun-input"><h2>여행지와 날짜</h2>
+    ${select('location','도시 또는 지역')}<small id="zone"></small><label>여행지 날짜<input type="date" id="date" min="2000-01-01" max="2099-12-31" required></label>
+    ${pills('sun-quick',[[0,'현지 오늘'],[1,'내일'],[7,'일주일 뒤']])}
+    ${btn('look','7일간 해 뜨고 지는 시간 보기')}
+    <small>조회할 때만 지역 대표 좌표와 기간을 보냅니다. 기기의 현재 위치는 요청하지 않아요.</small></div>
+    <div class="panel" id="seven" hidden><h3>일주일 비교</h3><div class="sun-head"><span>현지 날짜</span><span>일출</span><span>일몰</span></div><div id="sun-days"></div></div>`,
+    `<p id="sun-state" role="status"></p>
+    <div id="sun-intro">${art('sun')}<h2>해 질 무렵의 빛을 찾아보세요</h2><p>해가 낮게 뜬 골든아워와 해가 진 뒤 푸른빛이 남는 블루아워를 날짜별로 보여드려요.</p></div>
+    <div id="sun-output" hidden><h2 id="sun-date"></h2>
+    <div class="duo"><div class="sun-clock">${art('sun')}<span>일출</span><strong id="rise"></strong></div>
+    <div class="sun-clock">${art('sunset')}<span>일몰</span><strong id="set"></strong></div></div>
+    <div id="sun-table"></div>${copy('이 날짜의 시각 복사')}</div>
+    <p class="quiet">자료 제공 · <a href="https://sunrise-sunset.org/" rel="noreferrer">Sunrise-Sunset.org</a></p>
+    <p class="quiet">고도와 주변 건물, 산, 구름 때문에 실제로 해가 보이는 시각은 달라질 수 있습니다. 초는 생략합니다.</p>`),
   typing:`<div class="panel stack typing-pad">
     <div class="spread"><div class="row presets" id="type-mode"><button class="chip" aria-pressed="true" data-value="day">오늘의 세 문장</button><button class="chip" aria-pressed="false" data-value="free">새 문제</button></div>
     ${btn('reset','다시 연습','subtle')}</div>

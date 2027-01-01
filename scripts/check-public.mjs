@@ -12,7 +12,7 @@ for(const [key,root] of Object.entries(releaseRoots)){
     if(!file.isFile())continue
     const disk=join(file.parentPath,file.name)
     const rel=disk.slice(join(root).length+1).replaceAll('\\','/')
-    if(!/^(?:.*\/)?index\.html$|^(?:robots\.txt|ads\.txt|sitemap\.xml|google[\da-f]+\.html)$|^assets\/.+\.(?:woff2|png|svg|js|css|txt|json)$/.test(rel))continue
+    if(!/^(?:.*\/)?index\.html$|^(?:robots\.txt|ads\.txt|sitemap(?:-[a-z-]+)?\.xml|google[\da-f]+\.html)$|^assets\/.+\.(?:woff2|png|svg|js|css|txt|json)$/.test(rel))continue
     if(key==='home' && Object.values(sites).some(site=>site.path&&rel.startsWith(site.path)))continue
     if(rel==='assets/fonts/PretendardVariable.woff2')continue // Legacy compatibility font, no longer requested.
     const name=prefix+rel.replace(/index\.html$/,'')
@@ -27,7 +27,7 @@ for(const url of urls){
   assert.equal(url.origin,origin)
   assert.ok(targets.has(url.pathname.slice(1)),url.href)
 }
-for(const f of ['robots.txt','ads.txt','sitemap.xml','assets/fonts/HankanUI.woff2'])assert.ok(targets.has(f),f)
+for(const f of ['robots.txt','ads.txt','sitemap.xml','sitemap-index.xml','assets/fonts/HankanUI.woff2'])assert.ok(targets.has(f),f)
 const jobs=[...targets]
 let cursor=0,bad=0
 const normalized=buf=>buf.toString('utf8').replaceAll('\r\n','\n')

@@ -45,7 +45,7 @@ for(const [site,info] of Object.entries(sites)){
   if(site!=='home')files.push('core.js')
   if(site==='lab')files.push('lab.js','photo.js')
   if(site==='study')files.push('study-core.js','study.css',...items.filter(t=>t.site==='study').map(t=>t.id+'.js'))
-  if(site==='travel')files.push('travel.js','quiz.js')
+  if(site==='travel')files.push('travel.js','quiz.js','trip-core.js','trip.css','leave.js','sun.js')
   if(site==='play')files.push('games.js','quiz.js')
   for(const file of files)put(site,'assets/'+file,fs.readFileSync(join(base,'src/assets',file)))
 }
@@ -64,7 +64,19 @@ for(const id of ['color','exchange','quiz']){
   const t=byId[id],href='../../'+t.path
   put('lab',id+'/index.html',`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${t.title} | 한칸</title><link rel="canonical" href="${origin}/${t.path}"><meta http-equiv="refresh" content="0; url=${href}"><p><a href="${href}">${t.title} 열기</a></p></html>`)
 }
-put('home','sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(path=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')}\n</urlset>\n`)
-put('home','robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n')
+// Keep the original address useful to readers and crawlers that already know it.
+const xml=(root,tag,paths)=>`<?xml version="1.0" encoding="UTF-8"?>\n<${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path=>`<${tag}><loc>${origin}/${path}</loc></${tag}>`).join('\n')}\n</${root}>\n`
+put('home','sitemap.xml',xml('urlset','url',urls))
+const sections=[...Object.values(sites).map(s=>s.path).filter(Boolean),'guides/']
+const maps=[]
+for(const section of [...sections,'']){
+  const paths=urls.filter(path=>section?path.startsWith(section):!sections.some(prefix=>path.startsWith(prefix)))
+  if(!paths.length)continue
+  const file='sitemap-'+(section.slice(0,-1)||'main')+'.xml'
+  maps.push(file)
+  put('home',file,xml('urlset','url',paths))
+}
+put('home','sitemap-index.xml',xml('sitemapindex','sitemap',maps))
+put('home','robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap-index.xml\n')
 if(publisher&&!sitePreview)put('home','ads.txt','google.com, '+publisher+', DIRECT, f08c47fec0942fa0\n')
 console.log('Built',urls.length,'pages including',items.length,'tools across',Object.keys(sites).length,'sections.',release?'GitHub':sitePreview?'Sites':'Preview')

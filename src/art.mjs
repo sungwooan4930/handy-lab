@@ -7,7 +7,10 @@ const face=(x,y)=>g(`translate(${x} ${y})`,c(-8,0,1.65)+c(8,0,1.65)+p('M-3 4Q0 8
 const coins=(x,y,color,letter)=>g(`translate(${x} ${y})`,c(0,3,18,'#edaa32')+c(0,0,18,color)+`<text x="0" y="7" text-anchor="middle" font-size="21" font-family="Arial,sans-serif" font-weight="900" fill="${ink}" stroke="none">${letter}</text>`)
 const paper=r(15,9,34,46,'#cdb9fc',5)+r(12,6,34,46,white,5)
 const bubble=(w=64)=>`<ellipse cx="32" cy="55" rx="${w*.35}" ry="3.5" fill="#22244a" opacity=".12" stroke="none"/>`
+const sky=(up)=>c(32,31,17,yellow)+p('M32 4V9M9 13L14 18M50 18L55 13M4 31H9M55 31H60')+p('M6 35H58V46H6Z','#92dcdb')+p('M13 53H27M36 53H50')+p(up?'M32 29V17M26 23L32 17L38 23':'M32 17V29M26 23L32 29L38 23')
 const icons = {
+ sun:sky(true),sunset:sky(false),
+ leave:g('rotate(-7 32 32)',r(7,13,49,43,mint,6)+r(7,10,49,42,white,6)+r(7,10,49,12,blue,5)+p('M18 5V14M45 5V14M15 30H23M15 39H23')+c(44,40,13,yellow)+p('M37 40L42 45L51 35')),
  typing:g('rotate(-7 32 32)',r(3,18,58,34,blue,6)+r(3,14,58,34,white,6)+Array.from({length:10},(_,i)=>r(9+(i%5)*10,20+Math.floor(i/5)*8,6,4,i===2?yellow:lilac,1.5)).join('')+r(17,37,30,5,mint,2)),
  timer:r(26,4,12,9,red,2)+p('M44 16L50 10M47 7L53 13')+c(32,35,23,red)+c(32,33,23,white)+p('M32 33V15A18 18 0 0 1 47 42Z',yellow)+p('M14 33H18M32 47V51')+c(32,33,2),
  planner:g('rotate(-5 32 32)',r(10,12,45,45,blue)+r(8,8,45,45,white)+r(8,8,45,11,mint,4)+p('M18 5V13M42 5V13M15 27H25M15 35H25M15 43H20')+c(43,41,14,yellow)+p('M36 41L41 46L50 36')),

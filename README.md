@@ -28,6 +28,8 @@ npm run preview
 
 배포 전에 각 작업 폴더에 해당 저장소를 별도로 체크아웃하고 기존 변경 사항을 확인합니다. `node scripts/build.mjs --release`는 네 프로젝트의 정적 파일을 나눠 생성합니다. `node scripts/validate.mjs --release`가 사이트맵에 들어간 모든 주소와 사이트 사이의 링크를 검사합니다. 소유권 확인 값은 기존 홈페이지의 공개 ads.txt에서 유지합니다. 인증 토큰이나 계정 정보는 소스에 넣지 않습니다.
 
+검색용 [사이트맵 색인](https://sungwooan4930.github.io/sitemap-index.xml)은 홈과 운영 안내, 생활 도구, 여행, 공부방, 게임·테스트, 가이드를 나눠 관리합니다. 기존 통합 사이트맵도 계속 갱신합니다. 검증할 때는 각 대표 주소가 구역별 목록에 정확히 한 번씩 들어갔는지 확인합니다.
+
 공개 반영 후 `node scripts/check-public.mjs`로 각 주소와 리소스를 로컬 배포 파일과 대조합니다. 미리보기나 테스트용으로 애드센스 광고를 호출하지 않습니다.
 
 ## 글꼴과 공유 이미지
@@ -43,6 +45,8 @@ node scripts/share.mjs
 
 ## 자료 및 라이선스
 
+- [Sunrise-Sunset.org](https://sunrise-sunset.org/api) v2 API에서 도시 대표 좌표와 시간대에 따른 일출·일몰 및 사진 촬영 시간대를 조회합니다. 7일을 한 번에 요청하고 같은 탭에서 이전 결과를 재사용합니다.
+- 2027년 달력은 [한국천문연구원 달력 자료](https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027)로 날짜를 확인했습니다. 개인의 근무일 변경과 연차 배치는 브라우저 안에서 계산합니다.
 - [Frankfurter와 ECB](https://frankfurter.dev/providers/ecb/)에서 동일 기준일의 유로 대비 통화 값을 가져와 참고용으로 원화 환산합니다.
 - [세계은행 SP.POP.TOTL](https://data.worldbank.org/indicator/SP.POP.TOTL)의 2024년 자료에서 48개국을 뽑아 한국어로 표시합니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 고정된 연도의 수정치를 갱신하려면 `node scripts/population.mjs`를 실행하고 데이터 차이를 검토합니다.
 - [Pretendard Variable](https://github.com/orioncactus/pretendard) 1.3.9. [SIL Open Font License](src/assets/fonts/LICENSE.txt).
