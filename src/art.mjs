@@ -9,6 +9,8 @@ const paper=r(15,9,34,46,'#cdb9fc',5)+r(12,6,34,46,white,5)
 const bubble=(w=64)=>`<ellipse cx="32" cy="55" rx="${w*.35}" ry="3.5" fill="#22244a" opacity=".12" stroke="none"/>`
 const sky=(up)=>c(32,31,17,yellow)+p('M32 4V9M9 13L14 18M50 18L55 13M4 31H9M55 31H60')+p('M6 35H58V46H6Z','#92dcdb')+p('M13 53H27M36 53H50')+p(up?'M32 29V17M26 23L32 17L38 23':'M32 17V29M26 23L32 29L38 23')
 const icons = {
+ price:p('M6 9H16L23 40H50L59 19H20',mint)+p('M23 40L18 45H50M30 29H46')+c(25,52,4,lilac)+c(47,52,4,lilac)+g('rotate(-12 41 15)',r(26,4,30,20,yellow,6)+c(34,10,1.8)+c(46,17,1.8)+p('M44 8L36 20')),
+ cover:r(7,11,49,42,blue,8)+r(5,8,49,42,white,8)+c(21,22,7,yellow)+p('M9 43L22 31L34 41L44 32L51 40V46H9Z',mint)+g('rotate(-7 37 32)',r(18,24,40,13,ink,3)+r(24,29,22,3,white,1)),
  stroll:r(6,7,50,48,'#fffefb',11)+p('M17 43L17 22Q17 18 21 18H28Q32 18 32 22V33Q32 37 36 37H46')+c(17,44,7,yellow)+c(32,25,5,lilac)+p('M46 41V13L57 18L46 24',red),
  pair:g('rotate(-12 22 31)',r(6,11,30,38,lilac,10)+face(21,27))+g('rotate(10 44 35)',r(28,18,29,36,yellow,10)+face(43,34))+p('M37 11V5M46 13L51 7M26 8L29 12'),
  sun:sky(true),sunset:sky(false),

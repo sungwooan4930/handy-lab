@@ -1,4 +1,16 @@
 export const help={
+  price:[
+    ['1+1과 2+1 묶음은 어떻게 넣나요?','상품 가격은 증정품을 받기 위해 실제로 지불할 묶음 전체 금액입니다. 500g 상품이 개당 4,000원인 2+1 행사라면 상품 가격에 8,000원, 한 개의 양에 500g, 받는 개수에 3을 넣습니다. 증정분을 가격에서 한 번 더 빼지 마세요.'],
+    ['쿠폰과 배송비는 어떻게 적용하나요?','묶음 가격에 원 단위 또는 퍼센트 할인을 한 번 적용하고 배송비를 더합니다. 퍼센트 할인액에서 1원 미만은 버립니다. 할인 한도나 조건이 있다면 결제창에 나타난 실제 할인액을 원으로 넣어 주세요. 여러 결제 건의 배송비가 다르면 실제 부담할 금액을 합쳐 입력하세요.'],
+    ['남아서 버릴 것 같을 때','쓸 수 있는 양을 정하면 각 상품이 제공하는 양 중 그 한도까지만 단가 계산에 사용합니다. 1.5kg 중 1kg만 먹는다면 결제액 전부를 1kg으로 나눠요. 한 묶음씩 사는 조건이며 필요한 양을 채우기 위해 여러 번 사는 경우는 따로 계산해야 합니다.'],
+    ['무게와 용량도 바로 비교할 수 있나요?','그램과 킬로그램은 100g, 밀리리터와 리터는 100mL, 길이는 1m, 개수는 1개 기준으로 맞춥니다. g과 mL는 물질의 밀도를 알아야 변환할 수 있어 서로 다른 분류로 나눴습니다. 가격은 소수점 아래 두 자리까지 표시하며 우열은 반올림 전 기준입니다.']
+  ],
+  cover:[
+    ['가릴 곳을 네모로 표시하기','JPG, PNG, WebP 파일을 고릅니다. 사진에서 가릴 부분을 드래그하거나, 네모의 서로 마주 보는 꼭짓점을 차례로 눌러 보세요. 각 네모는 선택한 단색으로 채워집니다. 작은 글씨는 확대하거나 좌표 입력을 이용하세요.'],
+    ['어디까지 가려야 할까요?','필요한 부분보다 조금 넓게 덮으세요. 이름 옆 프로필 사진, 알림창, 뒤에 비친 얼굴, 바코드와 QR 코드도 함께 확인하세요. 자동으로 찾는 기능이 없어 직접 가린 영역만 덮입니다. 입력 자료는 이 브라우저에서 처리합니다.'],
+    ['저장하기 전에 확인하세요','완성본 만들기를 누르면 원본 위에 불투명한 네모를 그려 한 장의 PNG로 만듭니다. 흰색 바탕으로 투명한 부분을 채우며, 움직이는 이미지도 한 장으로 저장합니다. 새 파일을 열어 필요한 곳이 가려졌는지 확인한 뒤 공유하세요. 원본 파일은 그대로 남습니다.'],
+    ['실수로 다른 곳을 가렸다면','한 단계 취소로 마지막 네모를 지우거나 다시 적용할 수 있습니다. 네모를 바꾸면 이전에 만든 저장 링크가 사라지니 완성본을 다시 만드세요. 이미 내려받은 파일에는 이후 수정이 반영되지 않습니다.']
+  ],
   stroll:[
     ['출발 칸의 숫자도 더하나요?','출발 칸과 깃발 칸 모두 합계와 칸 수에 포함해요. 보라색 칸에서 상하좌우로 한 칸씩 움직여요. 지나온 길은 화살표로 표시돼요. 이미 지난 칸이나 대각선으로는 갈 수 없고, 깃발은 마지막에만 밟을 수 있어요.'],
     ['합계와 거리를 맞추는 요령','목표 합계가 25이고 현재 합계가 11이라면 14를 더 모아야 해요. 깃발에 6이 적혀 있고 그 전에 두 칸을 더 밟아야 한다면, 이 두 칸의 합은 8이어야 합니다. 깃발에서 거꾸로 이웃한 숫자를 살펴보세요.'],
@@ -131,8 +143,9 @@ export const related={
   leave:['packing','sun','days'],sun:['clock','packing','photo'],
   typing:['text','timer','reflex'],timer:['planner','typing','speech'],
   planner:['timer','days','speech'],speech:['text','timer','typing'],
-  photo:['text','contrast','packing'], text:['photo','speech','typing'], floor:['split','days','contrast'],
-  split:['exchange','packing','days'],days:['clock','planner','split'],contrast:['photo','color','text'],
+  cover:['photo','contrast','text'],price:['split','exchange','floor'],
+  photo:['cover','text','contrast'], text:['photo','speech','typing'], floor:['split','days','contrast'],
+  split:['price','exchange','packing'],days:['clock','planner','split'],contrast:['photo','color','text'],
   exchange:['split','clock','packing'],clock:['days','exchange','quiz'],quiz:['packing','cafe','clock'],packing:['quiz','clock','exchange'],
   stroll:['lights','memory','typing'],pair:['cafe','quiz','stroll'],
   lights:['stroll','memory','population'],color:['reflex','memory','lights'],memory:['lights','reflex','color'],

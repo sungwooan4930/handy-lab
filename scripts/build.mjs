@@ -43,7 +43,7 @@ for(const [site,info] of Object.entries(sites)){
     }
   }
   if(site!=='home')files.push('core.js')
-  if(site==='lab')files.push('lab.js','photo.js')
+  if(site==='lab')files.push('lab.js','photo.js','price.js','price-core.js','cover.js','cover-core.js','everyday.css')
   if(site==='study')files.push('study-core.js','study.css',...items.filter(t=>t.site==='study').map(t=>t.id+'.js'))
   if(site==='travel')files.push('travel.js','quiz.js','trip-core.js','trip.css','leave.js','sun.js')
   if(site==='play')files.push('games.js','quiz.js','play.css','stroll.js','stroll-core.js','pair.js','pair-core.js')

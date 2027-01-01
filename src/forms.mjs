@@ -23,7 +23,62 @@ const game=(title,initial,content,buttons,description)=>`<div class="panel game"
 </div>`
 const board=`<div class="tiles" id="board"></div>`
 const start=btn('start','시작하기')
+const priceCard=id=>`<fieldset class="panel price-card stack">
+  <legend>상품 ${id}</legend>
+  ${input('price-'+id,'묶음 전체 가격 (원)',0,1,100000000)}
+  <div class="price-pair">${input('size-'+id,'한 개의 양',1,.001,1000000,.001)}${select('unit-'+id,'단위')}</div>
+  <div class="price-qty">${input('count-'+id,'받는 개수',1,1,1000)}
+  <div class="row" id="promo-${id}"><button class="chip" data-value="2" aria-label="상품 ${id} 1+1로 수량 설정">1+1</button><button class="chip" data-value="3" aria-label="상품 ${id} 2+1로 수량 설정">2+1</button></div></div>
+  <div class="price-pair">${input('discount-'+id,'쿠폰 할인',0,0,100000000)}${select('kind-'+id,'방식')}</div>
+  ${input('shipping-'+id,'배송비 (원)',0,0,1000000)}
+  <div class="price-total" id="total-${id}"></div>
+  <button class="subtle see-unit" id="see-${id}">비교 결과로 이동 ↓</button>
+</fieldset>`
 export const forms={
+  price:`<div class="price-wrap stack">
+    <div class="panel stack price-pick">
+      <div class="spread"><h2>무엇을 비교할까요?</h2>${btn('sample-price','예시로 복원','subtle')}</div>
+      ${pills('family',[['weight','무게'],['liquid','용량'],['count','개수'],['length','길이']])}
+      <p id="price-intro"></p><p class="quiet">행사 가격은 결제할 묶음 전체 금액으로, 받는 개수에는 증정분도 포함해요. 1+1과 2+1 버튼은 개수만 바꿉니다.</p>
+    </div>
+    <div class="work-grid price-products">${priceCard('A')}${priceCard('B')}</div>
+    <div class="panel result price-result" tabindex="-1" id="price-results">
+      <div class="spread"><h2>단가 비교</h2><label class="check"><input type="checkbox" id="usable-apply"> 쓸 수 있는 양 제한</label></div>
+      <label id="usable-label" hidden><span id="usable-title">쓸 수 있는 양</span><input type="number" id="usable" inputmode="decimal" min=".001" max="1000000" step=".001" required></label>
+      ${error}<div class="stack" id="offer-rows"></div>
+      <strong id="verdict" role="status"></strong><p id="offer-help"></p>
+      <div class="row">${copy('비교 결과 복사')}${btn('to-input','가격 수정하기','subtle')}</div>
+    </div>
+  </div>`,
+  cover:`<div class="panel cover-editor stack">
+    <div class="spread"><h2>사진 선택</h2><span class="badge">기기 내 처리</span></div>
+    <div id="drop" class="upload">${art('cover')}<strong>사진 선택 또는 끌어놓기</strong><small>JPG · PNG · WebP, 최대 25MB</small>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="가릴 사진 선택"></div>
+    <div class="spread"><small id="file-info">최대 1,600만 화소 · 한 변 최대 8,192px</small>${btn('demo','예시로 연습하기','subtle')}</div>
+    ${error}
+    <div class="stack" id="cover-work" hidden>
+      <div class="spread"><div class="row" id="cover-colors" role="group" aria-label="가림 색상"></div>${btn('clear-file','사진 닫기','subtle')}</div>
+      <div class="spread cover-options"><p>가릴 영역을 드래그하거나 양쪽 모서리를 차례로 누르세요.</p><label>화면 확대<select id="zoom"><option value="1">맞춤</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label></div>
+      <button class="chip" id="pan" aria-pressed="false">이동 모드 켜기</button>
+      <div class="cover-frame" id="cover-frame">
+        <div id="cover-scale">
+          <canvas id="surface" width="1" height="1" role="img" aria-label="사진 가림 편집 화면. 키보드에서는 아래 좌표 입력을 이용하세요."></canvas>
+          <div id="cover-ghost" hidden></div>
+        </div>
+      </div>
+      <div class="spread"><div class="row" id="cover-actions">${btn('back-cover','한 단계 취소','secondary')}${btn('redo-cover','다시 적용','secondary')}</div><b id="cover-count"></b></div>
+      <p class="quiet" id="cover-state" role="status"></p>
+      <details id="coords"><summary>좌표로 가리기</summary>
+        <div class="coords-form stack"><p class="quiet">사진 왼쪽 위가 (0, 0)입니다. 가릴 네모의 왼쪽과 위쪽 위치, 너비와 높이를 픽셀로 정하세요.</p>
+          <div class="duo">${input('left','왼쪽 위치',0,0,8191)}${input('top','위쪽 위치',0,0,8191)}${input('width','너비',1,1,8192)}${input('height','높이',1,1,8192)}</div>
+          ${btn('add-box','입력한 영역 가리기','secondary')}<p id="box-error" class="error" role="status" hidden></p>
+        </div>
+      </details>
+      <p>이름, 알림, QR 코드처럼 다시 확인할 곳을 직접 가려 주세요. 자동으로 감지하지 않아요.</p>
+      ${btn('render','완성본 만들기')}
+      <div id="artifact" class="stack" hidden><h3 tabindex="-1" id="ready-title">저장 전 마지막 확인</h3><p>원하는 부분이 남지 않았는지 아래 완성본을 확인하세요.</p><img id="finished" alt="가림 처리한 PNG 완성본"><span class="quiet" id="result-size"></span><div class="row"><a id="save" class="primary" download="covered.png">PNG 저장하기</a>${btn('edit-again','더 가리기','secondary')}</div></div>
+    </div>
+  </div>`,
   stroll:`<div class="panel stroll">
     <div class="spread walk-head"><h2 id="walk-title">오늘의 산책</h2><div class="row" id="walk-modes">${btn('daily','오늘','chip')}${btn('practice','연습','chip')}</div></div>
     <div class="row" id="walk-levels" role="group" aria-label="문제 길이">${[5,7,9].map((n,i)=>`<button type="button" class="chip" data-value="${i}">${n}칸</button>`).join('')}</div>

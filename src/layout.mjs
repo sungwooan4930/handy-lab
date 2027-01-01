@@ -59,6 +59,7 @@ function layout(settings){
 <link rel="preload" href="/assets/fonts/HankanUI.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}assets/style.css">
+${['price','cover'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/everyday.css">`:''}
 ${['stroll','pair'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/play.css">`:''}
 ${['sun','leave'].includes(tool)?`<link rel="stylesheet" href="${prefix}assets/trip.css">`:''}
 ${site==='study'?`<link rel="stylesheet" href="${prefix}assets/study.css">`:''}
@@ -114,7 +115,7 @@ export function hub(site){
 export function toolPage(t){
   const {site,path,id}=t
   const {link,card,reading,crumbs}=base(path,site)
-  const script=['photo','leave','sun','pair','stroll'].includes(id)||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
+  const script=['photo','leave','sun','pair','stroll','price','cover'].includes(id)||site==='study'?id:['quiz','cafe'].includes(id)?'quiz':site==='play'?'games':site
   const credit=credits[id]
   const guide=guides.find(g=>g.tools.includes(id))
   const trail=[[sites[site].name,sites[site].path],[t.title]]
@@ -163,7 +164,7 @@ export function infoPages(){
     <h2>운영과 제작</h2><p>운영자는 <a href="https://github.com/sungwooan4930">sungwooan4930</a>입니다. 도구와 설명은 AI의 도움으로 제작하며, 공개 저장소에서 변경 사항을 확인할 수 있습니다. 결과는 입력값과 가정에 따라 달라지니 중요한 결정을 하기 전 원자료와 비교해 주세요.</p>
     <p>화면에는 <a href="https://github.com/orioncactus/pretendard">Pretendard Variable</a>에서 필요한 글자만 추려 만든 Hankan UI를 사용합니다. <a href="../assets/fonts/LICENSE.txt">글꼴 라이선스</a>와 <a href="../contact/">수정 요청 방법</a>을 확인할 수 있습니다.</p>`],
    ['privacy/','개인정보 처리방침','한칸에서 입력한 자료의 처리 위치, 브라우저에 보관되는 정보와 외부 서비스 연결을 안내합니다.',
-    `<h2>도구에 입력한 내용</h2><p>한칸과 손쉬운 도구실, 여행 수첩, 한칸 공부방, 한판 놀이터는 회원가입을 받지 않습니다. 사용자가 선택한 사진, 작성한 글과 발표 대본, 학습 일정, 모임 이름과 지출, 여행 일정, 퀴즈 답변은 페이지 안에서 처리합니다. 해당 내용은 별도 운영 서버로 전송하거나 보관하지 않습니다.</p>
+    `<h2>도구에 입력한 내용</h2><p>한칸과 손쉬운 도구실, 여행 수첩, 한칸 공부방, 한판 놀이터는 회원가입을 받지 않습니다. 사용자가 선택한 사진과 가림 위치, 비교할 상품의 가격과 수량, 작성한 글과 발표 대본, 학습 일정, 모임 이름과 지출, 여행 일정, 퀴즈 답변은 페이지 안에서 처리합니다. 해당 내용은 별도 운영 서버로 전송하거나 보관하지 않습니다.</p>
     <h2>브라우저 저장소</h2><p>책갈피로 고른 도구의 식별자, 일부 게임의 최고 기록과 오늘의 퍼즐 완료 날짜만 이 브라우저의 로컬 저장소에 남습니다. 새로고침한 뒤에도 보관함과 기록을 이어 쓰기 위한 용도입니다. 직접 지우거나 브라우저의 사이트 데이터를 삭제할 때까지 유지됩니다.</p>
     <button id="forget" class="secondary">책갈피와 게임 기록 지우기</button><p>다운로드한 파일과 복사한 결과는 기기와 클립보드에 남을 수 있습니다. 위 버튼은 파일이나 클립보드를 지우지 않습니다.</p>
     <h2>호스팅 및 외부 요청</h2><p>공개 사이트는 GitHub Pages를 이용합니다. GitHub는 서비스 제공 및 보안을 위해 접속 IP 등 요청 정보를 처리할 수 있습니다. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 개인정보 안내</a>를 참고하세요.</p>
