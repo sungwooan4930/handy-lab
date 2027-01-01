@@ -13,6 +13,7 @@ for(const [key,root] of Object.entries(releaseRoots)){
     const disk=join(file.parentPath,file.name)
     const rel=disk.slice(join(root).length+1).replaceAll('\\','/')
     if(!/^(?:.*\/)?index\.html$|^(?:robots\.txt|ads\.txt|sitemap\.xml|google[\da-f]+\.html)$|^assets\/.+\.(?:woff2|png|svg|js|css|txt|json)$/.test(rel))continue
+    if(key==='home' && Object.values(sites).some(site=>site.path&&rel.startsWith(site.path)))continue
     if(rel==='assets/fonts/PretendardVariable.woff2')continue // Legacy compatibility font, no longer requested.
     const name=prefix+rel.replace(/index\.html$/,'')
     assert.ok(!targets.has(name),'Duplicate public path '+name)

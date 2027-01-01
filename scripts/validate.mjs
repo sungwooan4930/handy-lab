@@ -40,10 +40,20 @@ for(const url of urls){
   assert.equal(image.readUInt32BE(20),630)
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,url)
   assert.ok(!html.includes('undefined')&&!html.includes('[object Object]'),url)
-  if(release)assert.match(html,/<meta name="google-adsense-account" content="ca-pub-\d{16}">/)
+  if(release)assert.match(html, /<meta name="google-adsense-account" content="ca-pub-\d{16}">/)
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length,url+' duplicate id')
   for(const s of html.matchAll(/<script[^>]*type="application\/(?:ld\+)?json"[^>]*>(.*?)<\/script>/gs))JSON.parse(s[1])
+  const selects=[...html.matchAll(/<select[^>]* id="([^"]+)"/g)].map(m=>m[1])
+  for(const [,source] of html.matchAll(/<script type="module" src="([^"]+)"/g)){
+    const srcURL=new URL(source,url)
+    const code=fs.readFileSync(fileFor(srcURL.pathname),'utf8')
+    for(const select of selects)assert.ok(!code.includes("num('"+select+"')"),url+' select has no valueAsNumber: '+select)
+    for(const [,dependency] of code.matchAll(/from\s*['"](\.\/[^'"]+)['"]/g)){
+      const href=new URL(dependency,srcURL).pathname
+      assert.ok(fs.existsSync(fileFor(href)),srcURL.pathname+' missing '+href)
+    }
+  }
   const title=html.match(/<title>(.+?)<\/title>/)[1]
   const desc=html.match(/name="description" content="(.+?)"/)[1]
   assert.ok(!titles.has(title)&&!descs.has(desc),url)

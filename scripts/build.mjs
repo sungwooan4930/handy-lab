@@ -29,7 +29,7 @@ function page(site,path,html){
   if(!path.startsWith(sites[site].path)||urls.includes(path))throw Error('Path conflict '+path)
   urls.push(path)
   if(publisher&&!sitePreview)html=html.replace('</head>','<meta name="google-adsense-account" content="ca-'+publisher+'">\n</head>')
-  put(site,path.slice(sites[site].path.length)+'index.html',html+'\n')
+  put(site,path.slice(sites[site].path.length)+'index.html',html.replace(/^[ \t]+$/gm,'')+'\n')
 }
 for(const [site,info] of Object.entries(sites)){
   page(site,info.path,hub(site))
@@ -44,6 +44,7 @@ for(const [site,info] of Object.entries(sites)){
   }
   if(site!=='home')files.push('core.js')
   if(site==='lab')files.push('lab.js','photo.js')
+  if(site==='study')files.push('study-core.js','study.css',...items.filter(t=>t.site==='study').map(t=>t.id+'.js'))
   if(site==='travel')files.push('travel.js','quiz.js')
   if(site==='play')files.push('games.js','quiz.js')
   for(const file of files)put(site,'assets/'+file,fs.readFileSync(join(base,'src/assets',file)))

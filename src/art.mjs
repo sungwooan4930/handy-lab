@@ -8,6 +8,10 @@ const coins=(x,y,color,letter)=>g(`translate(${x} ${y})`,c(0,3,18,'#edaa32')+c(0
 const paper=r(15,9,34,46,'#cdb9fc',5)+r(12,6,34,46,white,5)
 const bubble=(w=64)=>`<ellipse cx="32" cy="55" rx="${w*.35}" ry="3.5" fill="#22244a" opacity=".12" stroke="none"/>`
 const icons = {
+ typing:g('rotate(-7 32 32)',r(3,18,58,34,blue,6)+r(3,14,58,34,white,6)+Array.from({length:10},(_,i)=>r(9+(i%5)*10,20+Math.floor(i/5)*8,6,4,i===2?yellow:lilac,1.5)).join('')+r(17,37,30,5,mint,2)),
+ timer:r(26,4,12,9,red,2)+p('M44 16L50 10M47 7L53 13')+c(32,35,23,red)+c(32,33,23,white)+p('M32 33V15A18 18 0 0 1 47 42Z',yellow)+p('M14 33H18M32 47V51')+c(32,33,2),
+ planner:g('rotate(-5 32 32)',r(10,12,45,45,blue)+r(8,8,45,45,white)+r(8,8,45,11,mint,4)+p('M18 5V13M42 5V13M15 27H25M15 35H25M15 43H20')+c(43,41,14,yellow)+p('M36 41L41 46L50 36')),
+ speech:r(6,6,51,36,white,5)+p('M32 42V48M22 54L32 48L42 54M13 33H34M13 25H30M13 17H25')+g('rotate(12 43 36)',r(40,34,9,23,blue,4)+c(44,28,11,red)+p('M35 30H54M41 23H48')),
  home: r(6,9,51,48,ink,13)+r(6,6,51,48,blue,13)+r(16,16,12,12,white,3)+r(34,16,12,12,yellow,3)+r(16,33,12,12,mint,3)+r(34,33,12,12,white,3),
  tools: r(21,9,22,18,white,4)+r(5,20,54,34,blue,6)+r(5,18,54,18,lilac,5)+r(26,31,12,11,yellow,2),
  game: g('rotate(-10 32 32)',p('M10 22Q13 12 24 15H41Q51 13 54 25L59 45Q59 58 48 54L38 44H26L16 54Q3 58 5 44Z',ink)+p('M10 18Q13 8 24 11H41Q51 9 54 21L59 41Q59 54 48 50L38 40H26L16 50Q3 54 5 40Z',lilac)+p('M15 25H29M22 18V32')+c(41,28,3,white)+c(48,21,3,yellow)),
@@ -36,7 +40,7 @@ export function art(id,cls='art'){
 export function scene(site){
   const objects = {
     home:['tools','photo','game','travel'],lab:['tools','text','floor','photo'],
-    travel:['travel','quiz','exchange','clock'],play:['game','lights','color','memory']
+    study:['book','typing','timer','speech'],travel:['travel','quiz','exchange','clock'],play:['game','lights','color','memory']
   }[site]
   const block=(i,x,y,size,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${size/64})">${icons[objects[i]]}</g>`
   return `<svg class="scene" viewBox="0 0 460 244" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

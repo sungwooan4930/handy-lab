@@ -42,7 +42,7 @@ function share(id,site,title,desc,source,color,category){
 const single=id=>`<g transform="translate(781 142) rotate(5 174 174)">${art(id).replace('viewBox','width="348" height="348" viewBox')}</g>`
 for(const [site,o] of Object.entries(sites)){
   const drawing=`<g transform="translate(676 137)">${scene(site).replace('viewBox','width="506" height="350" viewBox')}</g>`
-  share(site,site,o.headline,o.summary,drawing,site==='travel'?'mint':site==='play'?'lilac':'blue','')
+  share(site,site,o.headline,o.summary,drawing,site==='study'?'yellow':site==='travel'?'mint':site==='play'?'lilac':'blue','')
 }
 for(const t of items)share(t.id,t.site,t.title,t.desc,single(t.id),t.color,sites[t.site].name)
 for(const g of guides){

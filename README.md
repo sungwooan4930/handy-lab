@@ -1,6 +1,6 @@
 # 한칸 · 손쉬운 도구실
 
-[전체 도구](https://sungwooan4930.github.io/) · [생활 도구](https://sungwooan4930.github.io/handy-lab/) · [여행 수첩](https://sungwooan4930.github.io/travel-notes/) · [한판 놀이터](https://sungwooan4930.github.io/quick-play/)
+[전체 도구](https://sungwooan4930.github.io/) · [생활 도구](https://sungwooan4930.github.io/handy-lab/) · [여행 수첩](https://sungwooan4930.github.io/travel-notes/) · [한칸 공부방](https://sungwooan4930.github.io/study-room/) · [한판 놀이터](https://sungwooan4930.github.io/quick-play/)
 
 한국어로 제공하는 생활 계산기, 여행 준비 도구, 짧은 게임과 읽을거리의 원본 저장소입니다. GitHub Pages가 각 저장소의 `main` 브랜치 `docs/`를 배포합니다. 파일, 본문, 금액과 게임 선택지는 브라우저 안에서 처리합니다.
 
@@ -21,7 +21,7 @@ npm run preview
 
 | 원격 저장소 | 작업 폴더 | 맡은 주소 |
 |---|---|---|
-| sungwooan4930.github.io | portal | / |
+| sungwooan4930.github.io | portal | / 및 /study-room/ |
 | handy-lab | 현재 디렉터리 | /handy-lab/ |
 | travel-notes | travel-notes | /travel-notes/ |
 | quick-play | quick-play | /quick-play/ |

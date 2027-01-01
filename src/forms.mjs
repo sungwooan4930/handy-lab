@@ -24,6 +24,59 @@ const game=(title,initial,content,buttons,description)=>`<div class="panel game"
 const board=`<div class="tiles" id="board"></div>`
 const start=btn('start','시작하기')
 export const forms={
+  typing:`<div class="panel stack typing-pad">
+    <div class="spread"><div class="row presets" id="type-mode"><button class="chip" aria-pressed="true" data-value="day">오늘의 세 문장</button><button class="chip" aria-pressed="false" data-value="free">새 문제</button></div>
+    ${btn('reset','다시 연습','subtle')}</div>
+    <div class="spread"><strong id="serial"></strong><small id="elapsed">0.0초</small></div>
+    <div id="phrase" class="phrase" aria-label="따라 쓸 문장"></div>
+    <label for="typed" class="sr-only">연습 문장 입력</label>
+    <input type="text" id="typed" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="문장을 따라 입력하세요" aria-describedby="type-note">
+    <div class="spread"><p id="type-note" class="quiet" role="status">첫 글자를 입력하면 시작해요. 마침표까지 입력하고 Enter를 누르세요.</p>
+    <button class="primary" id="grade" disabled>채점하기</button></div>
+    <div class="typing-metrics" id="speed"></div>
+    <div class="box stack" id="report" hidden><h2 id="report-title"></h2><p id="errors"></p><div id="past"></div><div class="row">${btn('next','다음 문장')}${copy('기록 복사')}</div></div>
+  </div>`,
+  timer:`<div class="work-grid timer-grid">
+    <div class="panel stack clock-face">
+      <div class="spread"><span class="badge" id="step"></span><small id="focused"></small></div>
+      <div class="dial" id="dial"><div><b id="phase" role="status">집중</b><strong id="time" role="timer">25:00</strong><small id="end-at"></small></div></div>
+      <div id="track" class="track" aria-hidden="true"></div>
+      <div class="row">${btn('start','집중 시작')}${btn('reset','처음으로','secondary')}<button class="subtle" id="skip" hidden>휴식 건너뛰기</button></div>
+      <p class="quiet" id="timer-note" role="status"></p>
+    </div>
+    <div class="panel controls"><h2>내 공부 루틴</h2>
+      ${pills('durations',[[25,'25분 + 5분'],[50,'50분 + 10분'],[15,'15분 + 3분']])}
+      <div class="duo">${input('focus','집중 (분)',25,1,120)}${input('rest','휴식 (분)',5,1,60)}</div>
+      <label>집중 횟수<select id="rounds">${Array.from({length:8},(_,i)=>`<option value="${i+1}" ${i===3?'selected':''}>${i+1}회</option>`).join('')}</select></label>
+      <label class="check"><input type="checkbox" id="auto" checked>다음 구간 자동 시작</label>
+      <label class="check"><input type="checkbox" id="bell">구간이 끝나면 짧은 알림음</label>
+      ${error}<div class="box" id="session-total"></div>
+      <p class="quiet">탭을 열어 두세요. 창이 잠들면 알림이 늦을 수 있어요. 초기화하면 시간 설정을 바꿀 수 있습니다.</p>
+    </div></div>`,
+  speech:panel(`<div class="spread"><h2>발표 대본</h2>${btn('example','예시 넣기','subtle')}</div>
+    <label>빈 줄로 슬라이드를 구분하세요<textarea id="script" rows="7" maxlength="40000" placeholder="여기에 발표 대본을 붙여 넣으세요." spellcheck="false"></textarea></label>
+    <div class="duo">${input('rate','분당 글자 수',300,30,1200)}${input('pause','전환 시간 (초)',3,0,120)}</div>
+    <div class="row">${btn('calibrate','내 말하기 속도 재기','secondary')}${btn('clear-script','대본 비우기','subtle')}</div>
+    <div id="cal-box" class="box stack" hidden><b>평소 발표하듯 읽어 보세요</b><p id="cal-text"></p><small>마이크를 사용하지 않아요. 아래 버튼으로 시작과 끝을 알려 주세요.</small>
+      <div class="row">${btn('cal-start','읽기 시작')}${btn('cal-close','취소','subtle')}<b id="cal-time"></b></div>
+      <p id="cal-msg" role="status"></p></div>
+    ${input('budget','목표 시간 (분)',5,1,180)}${pills('goals',[[1,'1분'],[3,'3분'],[5,'5분'],[10,'10분'],[15,'15분']])}
+    <p class="quiet">대본은 이 탭에서만 처리합니다. 공백과 문장 부호를 제외하고, 숫자와 알파벳은 한 글자씩 셉니다.</p>`,
+    `<h2>예상 발표 시간</h2><strong id="estimate" role="status">대본을 입력하세요</strong>
+    ${error}<progress id="extent" aria-label="목표 대비 예상 시간" value="0" max="100"></progress>
+    <p id="feedback"></p><div id="speech-stats"></div><div id="timeline" class="timeline"></div>${copy('시간표만 복사')}`),
+  planner:panel(`<h2>공부할 범위</h2>
+    <label>첫 공부일<input type="date" id="begin" min="1900-01-01" max="2200-12-31" required></label>
+    <label>시험일 (진도에서 제외)<input type="date" id="exam" min="1900-01-01" max="2200-12-31" required></label>
+    <div class="duo">${input('first','시작 쪽',1,1,50000)}${input('last','마지막 쪽',240,1,50000)}</div>
+    <div class="stack"><div class="spread"><b>공부하는 요일</b>${pills('week-choice',[['all','매일'],['work','평일'],['end','주말']])}</div>
+    <div class="study-week" id="week">${[1,2,3,4,5,6,0].map(i=>`<button class="chip" data-value="${i}" aria-label="${'일월화수목금토'[i]}요일" aria-pressed="${i>0&&i<6}">${'일월화수목금토'[i]}</button>`).join('')}</div></div>
+    ${input('review','마지막에 남길 복습일 (일)',2,0,60)}
+    <label for="off">따로 쉴 날</label><div class="off-picker"><input type="date" id="off">${btn('add-off','휴일 추가','secondary')}</div><div class="row" id="off-list"></div>
+    <small>공휴일과 다른 시험 날짜는 직접 추가하세요. 추가한 날짜를 누르면 제외 목록에서 뺄 수 있습니다.</small>`,
+    `<h2>하루 진도</h2><strong id="load" role="status"></strong>${error}
+    <div id="plan-stats"></div><div class="row">${copy('계획표 복사')}${btn('print','인쇄 · PDF','secondary')}</div>
+    <div id="plan-rows" class="timeline" tabindex="0" role="region" aria-label="날짜별 계획표"></div>`),
   photo:panel(`
     <div class="upload" id="drop">${art('photo')}<strong>사진 선택 또는 끌어놓기</strong><small>JPG · PNG · WebP, 최대 25MB</small>
     <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="사진 선택"></div>
