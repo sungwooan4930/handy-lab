@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {join} from 'node:path'
 import {origin,items,sites} from '../src/catalog.mjs'
+import {releaseRoots} from './files.mjs'
 const release=process.argv.includes('--release')
 const sitePreview=process.argv.includes('--sites')
 function fileFor(relative){
@@ -9,20 +10,34 @@ function fileFor(relative){
   const path=!raw||raw.endsWith('/')?raw+'index.html':raw
   if(!release)return join(sitePreview?'handy/dist':'preview',path)
   for(const [key,{path:p}] of Object.entries(sites)){
-    if(p&&path.startsWith(p))return join(key==='lab'?'docs':p+'docs',path.slice(p.length))
+    if(p&&path.startsWith(p))return join(releaseRoots[key],path.slice(p.length))
   }
-  return join('portal/docs',path)
+  return join(releaseRoots.home,path)
 }
 const pathFor=url=>new URL(url).pathname
 const sitemap=fs.readFileSync(fileFor('sitemap.xml'),'utf8')
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 const entries=new Set(urls)
+assert.ok(urls.length>0)
+assert.ok(urls.every(url=>url.startsWith(origin+'/')&&url.endsWith('/')))
+assert.ok(fs.readFileSync(fileFor('robots.txt'),'utf8').includes('Sitemap: '+origin+'/sitemap.xml'))
+const font=fs.readFileSync(fileFor('assets/fonts/HankanUI.woff2'))
+assert.equal(font.subarray(0,4).toString(),'wOF2')
+assert.ok(font.length<300000,'Check web font size')
+const publisher=release?fs.readFileSync(fileFor('ads.txt'),'utf8').split(', ')[1]:null
 assert.equal(entries.size,urls.length)
 const inbound=new Set(),titles=new Set(),descs=new Set()
 let links=0
 for(const url of urls){
   const html=fs.readFileSync(fileFor(pathFor(url)),'utf8')
   assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),url)
+  const share=html.match(/property="og:image" content="([^"]+)"/)[1]
+  assert.ok(share.startsWith(origin+'/assets/share/'))
+  if(release)assert.ok(html.includes('name="google-adsense-account" content="ca-'+publisher+'"'),url)
+  const image=fs.readFileSync(fileFor(pathFor(share)))
+  assert.equal(image.subarray(1,4).toString(),'PNG')
+  assert.equal(image.readUInt32BE(16),1200)
+  assert.equal(image.readUInt32BE(20),630)
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,url)
   assert.ok(!html.includes('undefined')&&!html.includes('[object Object]'),url)
   if(release)assert.match(html,/<meta name="google-adsense-account" content="ca-pub-\d{16}">/)
@@ -49,7 +64,7 @@ for(const url of urls)assert.ok(inbound.has(url),'orphan '+url)
 for(const item of items)assert.ok(entries.has(origin+'/'+item.path))
 for(const t of Object.values(sites)){
   const base=t.path+'assets/'
-  for(const asset of ['style.css','ui.js','common.js','fonts/PretendardVariable.woff2','fonts/LICENSE.txt'])assert.ok(fs.existsSync(fileFor(base+asset)))
+  for(const asset of ['style.css','ui.js','common.js','fonts/LICENSE.txt'])assert.ok(fs.existsSync(fileFor(base+asset)))
 }
 if(release){
   const ads=fs.readFileSync(fileFor('ads.txt'),'utf8')

@@ -163,13 +163,14 @@ function contrastTool(){
       const raw=value(id+'hex').trim()
       if(!/^#?[a-fA-F0-9]{6}$/.test(raw)){
         problem('색상 코드를 #123ABC처럼 여섯 자리로 입력하세요.')
+        $('swatch').hidden=true
         show('ratio','코드 확인');$('stats').replaceChildren();$('recommend').replaceChildren();return
       }
       $(id).value='#'+raw.replace('#','')
     }
     problem()
     const fg=value('fg'),bg=value('bg'),ratio=contrast(fg,bg)
-    $('swatch').style.background=bg;$('swatch').style.color=fg;show('headline',value('sample')||'미리보기')
+    $('swatch').hidden=false;$('swatch').style.background=bg;$('swatch').style.color=fg;show('headline',value('sample')||'미리보기')
     show('ratio',ratio.toFixed(3)+' : 1')
     const metrics=[['AA 일반 텍스트',4.5],['AA 큰 텍스트',3],['AAA 일반 텍스트',7],['AAA 큰 텍스트',4.5]]
     $('stats').replaceChildren(...metrics.map(([name,need])=>stat(name+' ('+need+' 이상)',ratio>=need?'충족':'미달')))

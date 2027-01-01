@@ -32,12 +32,15 @@ function layout(settings){
   const {path,site='home',title,desc,body,tool,script,kind='WebPage',breadcrumbs=[]}=settings
   const {link,prefix}=base(path,site)
   const url=origin+'/'+path
+  const guide=guides.find(g=>path==='guides/'+g.id+'/')
+  const shareName=tool||(guide?'guide-'+guide.id:site)
+  const share=origin+'/assets/share/'+shareName+'.png'
   const name=sites[site].name
   const heading=title+(title.includes(name)?'':' | '+name)
   const catalog=items.map(t=>({...t,url:link(t.path),siteName:sites[t.site].name}))
   const links=[['home','전체',''],...categories.map(k=>[k,sites[k].short,sites[k].path]),['read','읽을거리','guides/']]
   const selected=path.startsWith('guides/')?'read':!path?'home':site==='home'?'':site
-  const schema={'@context':'https://schema.org','@type':kind,name:heading,description:desc,url,inLanguage:'ko-KR',isPartOf:{'@type':'WebSite',url:origin+'/',name:'한칸'}}
+  const schema={'@context':'https://schema.org','@type':kind,name:heading,description:desc,url,image:share,inLanguage:'ko-KR',isPartOf:{'@type':'WebSite',url:origin+'/',name:'한칸'}}
   if(kind==='WebSite') {delete schema.isPartOf;schema.name='한칸'}
   if(kind==='Article'){schema.headline=title;schema.author={'@type':'Organization',name:'한칸',url:origin+'/about/'}}
   const crumbSchema=breadcrumbs.length?{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['한칸',''],...breadcrumbs].map(([name,to],i)=>({'@type':'ListItem',position:i+1,name,item:origin+'/'+(to??path)}))}:null
@@ -51,6 +54,9 @@ function layout(settings){
 <meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="${name}">
 <meta property="og:title" content="${escape(heading)}"><meta property="og:description" content="${escape(desc)}">
 <meta property="og:type" content="${kind==='Article'?'article':'website'}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(heading)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/HankanUI.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}assets/style.css">
 <script type="application/ld+json">${json(schema)}</script>
@@ -109,7 +115,7 @@ export function toolPage(t){
   const credit=credits[id]
   const guide=guides.find(g=>g.tools.includes(id))
   const trail=[[sites[site].name,sites[site].path],[t.title]]
-  return layout({site,path,tool:id,script,title:t.seo,desc:t.desc+' '+help[id][0][1].slice(0,120).split('. ').slice(0,1).join('')+'.',breadcrumbs:trail,
+  return layout({site,path,tool:id,script,title:t.seo,desc:t.desc+' '+help[id][0][1].split(/(?<=[.!?])\s/)[0],breadcrumbs:trail,
     body:`<div class="tool-wrap">
     ${crumbs(trail)}
     <section class="tool-title">
@@ -152,7 +158,7 @@ export function infoPages(){
     <h2>세 가지 공간</h2><div class="stack">${categories.map(k=>`<a class="reading" href="../${sites[k].path}">${art(sites[k].icon)}<div><h3>${sites[k].name}</h3><p>${sites[k].summary}</p></div></a>`).join('')}</div>
     <h2>계산과 자료의 기준</h2><p>결과를 직접 검산할 수 있도록 계산 기준과 예시를 함께 싣습니다. 환율은 유럽중앙은행 자료를 Frankfurter에서 받아 현지 가격으로 환산하며, 인구 퀴즈는 세계은행 총인구 자료의 기준연도를 고정해 비교합니다. 오류를 발견하면 재현 조건을 확인한 뒤 계산과 설명을 함께 수정합니다.</p>
     <h2>운영과 제작</h2><p>운영자는 <a href="https://github.com/sungwooan4930">sungwooan4930</a>입니다. 도구와 설명은 AI의 도움으로 제작하며, 공개 저장소에서 변경 사항을 확인할 수 있습니다. 결과는 입력값과 가정에 따라 달라지니 중요한 결정을 하기 전 원자료와 비교해 주세요.</p>
-    <p>글꼴은 <a href="https://github.com/orioncactus/pretendard">Pretendard</a>입니다. <a href="../assets/fonts/LICENSE.txt">글꼴 라이선스</a>와 <a href="../contact/">수정 요청 방법</a>을 확인할 수 있습니다.</p>`],
+    <p>화면에는 <a href="https://github.com/orioncactus/pretendard">Pretendard Variable</a>에서 필요한 글자만 추려 만든 Hankan UI를 사용합니다. <a href="../assets/fonts/LICENSE.txt">글꼴 라이선스</a>와 <a href="../contact/">수정 요청 방법</a>을 확인할 수 있습니다.</p>`],
    ['privacy/','개인정보 처리방침','한칸에서 입력한 자료의 처리 위치, 브라우저에 보관되는 정보와 외부 서비스 연결을 안내합니다.',
     `<h2>도구에 입력한 내용</h2><p>한칸과 손쉬운 도구실, 여행 수첩, 한판 놀이터는 회원가입을 받지 않습니다. 사용자가 선택한 사진, 작성한 글, 모임 이름과 지출, 여행 일정, 퀴즈 답변은 페이지 안에서 처리합니다. 해당 내용은 별도 운영 서버로 전송하거나 보관하지 않습니다.</p>
     <h2>브라우저 저장소</h2><p>책갈피로 고른 도구의 식별자, 일부 게임의 최고 기록과 오늘의 퍼즐 완료 날짜만 이 브라우저의 로컬 저장소에 남습니다. 새로고침한 뒤에도 보관함과 기록을 이어 쓰기 위한 용도입니다. 직접 지우거나 브라우저의 사이트 데이터를 삭제할 때까지 유지됩니다.</p>

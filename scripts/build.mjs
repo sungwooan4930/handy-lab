@@ -8,7 +8,7 @@ import {hub,toolPage,guidePage,guidesPage,infoPages,fallback} from '../src/layou
 const base=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 const release=process.argv.includes('--release')
 const sitePreview=process.argv.includes('--sites')
-const roots={home:'portal/docs',lab:'docs',travel:'travel-notes/docs',play:'quick-play/docs'}
+import {releaseRoots as roots} from './files.mjs'
 const dest=(site,file)=>{
   const dir=release?roots[site]:join(sitePreview?'handy/dist':'preview',sites[site].path)
   if(!roots[site]||file.split('/').includes('..'))throw Error('Unexpected output')
@@ -35,7 +35,13 @@ for(const [site,info] of Object.entries(sites)){
   page(site,info.path,hub(site))
   put(site,'.nojekyll','')
   put(site,'assets/favicon.svg',art(info.icon))
-  const files=['common.js','style.css','ui.js','fonts/LICENSE.txt','fonts/PretendardVariable.woff2']
+  const files=['common.js','style.css','ui.js','fonts/LICENSE.txt']
+  if(site==='home'){
+    files.push('fonts/HankanUI.woff2')
+    for(const filename of fs.readdirSync(join(base,'src/assets/share'))){
+      if(/^[a-z-]+\.png$/.test(filename))files.push('share/'+filename)
+    }
+  }
   if(site!=='home')files.push('core.js')
   if(site==='lab')files.push('lab.js','photo.js')
   if(site==='travel')files.push('travel.js','quiz.js')
